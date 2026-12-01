@@ -3,1392 +3,1132 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Feryel Guehis — Developer Portfolio</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%230a0e17'/%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='none' stroke='url(%23g)' stroke-width='1.5'/%3E%3Ctext x='16' y='22' font-family='system-ui,sans-serif' font-weight='800' font-size='16' fill='url(%23g)' text-anchor='middle'%3EFG%3C/text%3E%3C/svg%3E" />
+  <title>Feryel Guehis — Développeuse Full-Stack</title>
+  <meta name="description" content="Portfolio de Feryel Guehis, étudiante en 3ème année Génie Logiciel à la FSM Monastir. Développeuse full-stack passionnée par les applications web et mobiles." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%230f0f13'/%3E%3Ctext x='16' y='22' font-family='system-ui,sans-serif' font-weight='800' font-size='15' fill='url(%23g)' text-anchor='middle'%3EFG%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+
   <style>
+    /* ═══════════════════════════════════════
+       DESIGN SYSTEM
+    ═══════════════════════════════════════ */
     :root {
-      --bg: #0a0e17;
-      --surface: #111827;
-      --surface2: #1e293b;
-      --border: rgba(255,255,255,0.08);
-      --accent: #3b82f6;
-      --accent2: #8b5cf6;
-      --accent3: #ec4899;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --font-display: 'Syne', sans-serif;
-      --font-body: 'DM Sans', sans-serif;
+      --bg:        #0f0f13;
+      --bg2:       #16161d;
+      --bg3:       #1c1c26;
+      --border:    rgba(255,255,255,0.07);
+      --border2:   rgba(255,255,255,0.12);
+      --indigo:    #6366f1;
+      --cyan:      #06b6d4;
+      --violet:    #a78bfa;
+      --pink:      #f472b6;
+      --text:      #f0f0f8;
+      --text2:     #a0a0b8;
+      --text3:     #60607a;
+      --mono:      'Fira Code', monospace;
+      --sans:      'Inter', sans-serif;
+      --radius:    12px;
+      --radius-lg: 20px;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; font-size: 16px; }
 
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: var(--font-body);
-      font-size: 16px;
-      line-height: 1.6;
+      font-family: var(--sans);
+      line-height: 1.65;
       overflow-x: hidden;
     }
 
-    /* ── NOISE OVERLAY ── */
-    body::before {
+    /* grain texture */
+    body::after {
       content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 9999;
-      opacity: 0.5;
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999;
     }
 
-    /* ── NAV ── */
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--indigo); border-radius: 10px; }
+
+    /* ── SELECTION ── */
+    ::selection { background: rgba(99,102,241,0.3); color: var(--text); }
+
+    /* ═══════════════════════════════════════
+       UTILITIES
+    ═══════════════════════════════════════ */
+    .gradient { background: linear-gradient(135deg, var(--indigo), var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .gradient2 { background: linear-gradient(135deg, var(--violet), var(--pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .mono { font-family: var(--mono); }
+
+    .fade-in {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ═══════════════════════════════════════
+       NAV
+    ═══════════════════════════════════════ */
     nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1.5rem 4rem;
-      background: rgba(8,12,16,0.85);
-      backdrop-filter: blur(20px);
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw; height: 64px;
+      background: rgba(15,15,19,0.8);
+      backdrop-filter: blur(24px) saturate(180%);
       border-bottom: 1px solid var(--border);
     }
 
     .nav-logo {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1.1rem;
-      letter-spacing: -0.01em;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      cursor: pointer;
-      transition: all 0.3s ease;
+      font-weight: 700; font-size: 1rem; letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--indigo), var(--cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      cursor: pointer; text-decoration: none;
     }
 
-    .nav-logo:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.2);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2.5rem;
-      list-style: none;
-    }
+    .nav-links { display: flex; gap: 0.25rem; list-style: none; align-items: center; }
 
     .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.875rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      transition: color 0.2s;
+      color: var(--text2); text-decoration: none;
+      font-size: 0.82rem; font-weight: 500; letter-spacing: 0.01em;
+      padding: 0.4rem 0.9rem; border-radius: 8px;
+      transition: color 0.2s, background 0.2s;
     }
-
-    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.05); }
 
     .nav-cta {
-      padding: 0.6rem 1.4rem;
-      background: transparent;
-      border: 1px solid var(--accent);
-      border-radius: 4px;
-      color: var(--accent) !important;
-      transition: background 0.2s, color 0.2s !important;
+      background: linear-gradient(135deg, var(--indigo), var(--cyan)) !important;
+      color: #fff !important;
+      font-weight: 600 !important;
+      transition: opacity 0.2s, transform 0.2s !important;
     }
+    .nav-cta:hover { opacity: 0.9 !important; transform: translateY(-1px) !important; background: none !important; }
 
-    .nav-cta:hover {
-      background: var(--accent) !important;
-      color: var(--bg) !important;
-    }
+    /* mobile hamburger */
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 0.4rem; }
+    .nav-toggle span { display: block; width: 22px; height: 2px; background: var(--text2); border-radius: 2px; transition: 0.3s; }
+    .nav-toggle span + span { margin-top: 5px; }
 
-    /* ── HERO ── */
+    /* ═══════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════ */
     .hero {
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding: 8rem 4rem 4rem;
+      display: grid; grid-template-columns: 1fr 420px;
+      align-items: center; gap: 4rem;
+      padding: 100px 5vw 60px;
+      max-width: 1300px; margin: 0 auto;
       position: relative;
-      overflow: hidden;
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
-      max-width: 1200px;
-      margin: 0 auto;
-      width: 100%;
+    /* ambient glows */
+    .glow-1 {
+      position: fixed; width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 70%);
+      top: -100px; left: -100px; pointer-events: none; z-index: 0;
+      animation: drift 12s ease-in-out infinite;
+    }
+    .glow-2 {
+      position: fixed; width: 400px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(6,182,212,0.08) 0%, transparent 70%);
+      bottom: 10vh; right: 5vw; pointer-events: none; z-index: 0;
+      animation: drift 16s ease-in-out infinite reverse;
+    }
+    @keyframes drift {
+      0%,100% { transform: translate(0,0); }
+      33% { transform: translate(40px,-30px); }
+      66% { transform: translate(-20px,40px); }
     }
 
-    /* Animated background blobs */
-    .hero::after {
-      content: '';
-      position: absolute;
-      width: 600px; height: 600px;
-      background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%);
-      top: -100px; right: -100px;
-      border-radius: 50%;
-      animation: blobFloat 8s ease-in-out infinite;
-    }
+    .hero-content { position: relative; z-index: 1; }
 
-    .blob2 {
-      position: absolute;
-      width: 400px; height: 400px;
-      background: radial-gradient(circle, rgba(139,92,246,0.1) 0%, transparent 70%);
-      bottom: -50px; left: 10%;
-      border-radius: 50%;
-      animation: blobFloat 10s ease-in-out infinite reverse;
-      pointer-events: none;
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.2);
+      border-radius: 100px; padding: 0.35rem 1rem;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em;
+      color: var(--violet); text-transform: uppercase; margin-bottom: 1.75rem;
     }
-
-    @keyframes blobFloat {
-      0%, 100% { transform: translate(0,0) scale(1); }
-      33% { transform: translate(30px,-20px) scale(1.05); }
-      66% { transform: translate(-20px,30px) scale(0.95); }
+    .hero-eyebrow::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--violet); box-shadow: 0 0 8px var(--violet);
+      animation: blink 2s ease-in-out infinite;
     }
+    @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
 
-    .hero-label {
-      font-size: 0.75rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--accent2);
-      font-weight: 500;
-      margin-bottom: 1.5rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .hero-label::before {
-      content: '';
-      display: block;
-      width: 2rem;
-      height: 1px;
-      background: var(--accent2);
-    }
-
-    h1 {
-      font-family: var(--font-display);
-      font-size: clamp(3rem, 6vw, 5.5rem);
-      font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
+    .hero h1 {
+      font-size: clamp(2.8rem, 5.5vw, 5rem);
+      font-weight: 800; line-height: 1.08; letter-spacing: -0.04em;
       margin-bottom: 1.5rem;
     }
 
-    .gradient-text {
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 60%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+    .hero-subtitle {
+      font-family: var(--mono); font-size: 0.9rem;
+      color: var(--cyan); margin-bottom: 1.5rem; opacity: 0.8;
     }
 
     .hero-desc {
-      color: var(--muted);
-      font-size: 1.1rem;
-      max-width: 480px;
-      margin-bottom: 2.5rem;
-      line-height: 1.8;
-      font-weight: 300;
+      color: var(--text2); font-size: 1.05rem; font-weight: 400;
+      max-width: 520px; line-height: 1.8; margin-bottom: 2.5rem;
     }
 
-    .hero-actions {
-      display: flex;
-      gap: 1rem;
-      align-items: center;
-    }
+    .hero-actions { display: flex; gap: 0.875rem; flex-wrap: wrap; align-items: center; }
 
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.75rem 1.5rem; border-radius: var(--radius);
+      font-family: var(--sans); font-size: 0.875rem; font-weight: 600;
+      text-decoration: none; cursor: pointer; border: none;
+      transition: all 0.25s ease; white-space: nowrap;
+    }
     .btn-primary {
-      padding: 0.875rem 2rem;
-      background: linear-gradient(135deg, var(--accent), #2d7dd2);
-      border: none;
-      border-radius: 8px;
-      color: #fff;
-      font-family: var(--font-body);
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 24px rgba(74,158,255,0.3);
-      position: relative;
-      overflow: hidden;
+      background: linear-gradient(135deg, var(--indigo), var(--cyan));
+      color: #fff; box-shadow: 0 4px 20px rgba(99,102,241,0.3);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(99,102,241,0.45); }
+
+    .btn-outline {
+      background: transparent; color: var(--text2);
+      border: 1.5px solid var(--border2);
+    }
+    .btn-outline:hover { border-color: var(--indigo); color: var(--text); background: rgba(99,102,241,0.06); transform: translateY(-2px); }
+
+    /* ── HERO PHOTO ── */
+    .hero-photo-side {
+      position: relative; z-index: 1;
+      display: flex; justify-content: center; align-items: center;
     }
 
-    .btn-primary::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, #2d7dd2, var(--accent));
-      opacity: 0;
-      transition: opacity 0.3s ease;
+    .photo-container {
+      position: relative; width: 320px; height: 400px;
+      animation: float 7s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+    .photo-border {
+      position: absolute; inset: 0; border-radius: 24px;
+      background: linear-gradient(135deg, var(--indigo), var(--cyan), var(--violet));
+      padding: 2px;
+    }
+    .photo-inner {
+      width: 100%; height: 100%; border-radius: 22px;
+      overflow: hidden; background: var(--bg2);
+    }
+    .photo-inner img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center top;
+      filter: brightness(1.05);
     }
 
-    .btn-primary:hover::before {
-      opacity: 1;
+    .photo-tag {
+      position: absolute; bottom: -16px; left: -24px;
+      background: var(--bg3); border: 1px solid var(--border2);
+      border-radius: var(--radius); padding: 0.75rem 1.1rem;
+      display: flex; align-items: center; gap: 0.6rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      backdrop-filter: blur(12px);
+    }
+    .photo-tag-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #22c55e; box-shadow: 0 0 10px #22c55e;
+      animation: blink 2s ease-in-out infinite;
+    }
+    .photo-tag-text { font-size: 0.78rem; font-weight: 500; color: var(--text); line-height: 1.3; }
+    .photo-tag-text small { display: block; color: var(--text2); font-size: 0.68rem; font-weight: 400; }
+
+    /* Decoration dots */
+    .photo-deco {
+      position: absolute; top: -20px; right: -20px;
+      width: 80px; height: 80px; opacity: 0.4;
+      background-image: radial-gradient(circle, var(--indigo) 1px, transparent 1px);
+      background-size: 10px 10px;
     }
 
-    .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 40px rgba(74,158,255,0.5);
+    /* ── STATS ── */
+    .stats-strip {
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      background: var(--bg2);
+    }
+    .stats-inner {
+      max-width: 1300px; margin: 0 auto; padding: 0 5vw;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+    }
+    .stat-item {
+      padding: 2rem 0; text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-val {
+      font-size: 2rem; font-weight: 800; letter-spacing: -0.04em;
+      background: linear-gradient(135deg, var(--indigo), var(--cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      display: block;
+    }
+    .stat-lbl { font-size: 0.75rem; color: var(--text3); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.2rem; }
+
+    /* ═══════════════════════════════════════
+       SECTION BASE
+    ═══════════════════════════════════════ */
+    .section { padding: 7rem 5vw; }
+    .section-alt { background: var(--bg2); }
+    .section-wrap { max-width: 1300px; margin: 0 auto; }
+
+    .section-label {
+      font-family: var(--mono); font-size: 0.72rem;
+      color: var(--indigo); letter-spacing: 0.15em; text-transform: uppercase;
+      margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.6rem;
+    }
+    .section-label::before { content: '//'; color: var(--text3); }
+
+    .section-heading {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 800;
+      letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 1rem;
+    }
+    .section-desc { color: var(--text2); font-size: 1rem; max-width: 500px; line-height: 1.8; }
+
+    /* ═══════════════════════════════════════
+       SKILLS
+    ═══════════════════════════════════════ */
+    .skills-layout {
+      display: grid; grid-template-columns: 1fr 1.6fr;
+      gap: 5rem; align-items: start; margin-top: 4rem;
     }
 
-    .btn-primary span {
-      position: relative;
-      z-index: 1;
+    .skills-intro p { color: var(--text2); font-size: 0.95rem; line-height: 1.8; margin-bottom: 1.5rem; }
+
+    .skills-grid { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .skill-row { display: flex; gap: 1rem; align-items: flex-start; }
+
+    .skill-cat {
+      min-width: 130px; font-size: 0.72rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--text3); padding-top: 0.4rem; flex-shrink: 0;
     }
 
-    .btn-ghost {
-      padding: 0.875rem 2rem;
-      background: transparent;
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      color: var(--muted);
-      font-family: var(--font-body);
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.3s ease;
-      position: relative;
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+    .tag {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 6px; padding: 0.3rem 0.75rem;
+      font-size: 0.78rem; color: var(--text2); font-weight: 500;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+      cursor: default;
     }
+    .tag:hover { border-color: var(--indigo); color: var(--text); background: rgba(99,102,241,0.08); }
+    .tag.hi { border-color: rgba(99,102,241,0.3); color: var(--violet); }
+    .tag.hi2 { border-color: rgba(6,182,212,0.3); color: var(--cyan); }
+    .tag.hi3 { border-color: rgba(244,114,182,0.3); color: var(--pink); }
 
-    .btn-ghost:hover { 
-      border-color: var(--accent); 
-      color: var(--text);
-      background: rgba(74,158,255,0.05);
-      transform: translateY(-2px);
-    }
-
-    /* Hero photo */
-    .hero-photo-wrap {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      position: relative;
-    }
-
-    .hero-photo-frame {
-      position: relative;
-      width: 340px;
-      height: 420px;
-      animation: float 6s ease-in-out infinite;
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
-    }
-
-    .hero-photo-frame::before {
-      content: '';
-      position: absolute;
-      inset: -2px;
-      background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
-      border-radius: 20px;
-      z-index: 0;
-    }
-
-    .hero-photo-frame::after {
-      content: '';
-      position: absolute;
-      inset: 2px;
-      background: var(--bg);
-      border-radius: 18px;
-      z-index: 1;
-    }
-
-    .hero-photo {
-      position: absolute;
-      inset: 3px;
-      z-index: 2;
-      border-radius: 17px;
-      object-fit: cover;
-      object-position: center;
-      width: calc(100% - 6px);
-      height: calc(100% - 6px);
-      filter: brightness(1.05) contrast(1.05);
-      transition: transform 0.4s ease;
-    }
-
-    .hero-photo-frame:hover .hero-photo {
-      transform: scale(1.02);
-    }
-
-    /* Floating badge */
-    .hero-badge {
-      position: absolute;
-      bottom: -20px;
-      left: -30px;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.875rem 1.25rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      z-index: 10;
-      backdrop-filter: blur(10px);
-      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
-    }
-
-    .badge-dot {
-      width: 8px; height: 8px;
-      background: var(--accent2);
-      border-radius: 50%;
-      box-shadow: 0 0 8px var(--accent2);
-      animation: pulse 2s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.6; transform: scale(0.8); }
-    }
-
-    .badge-text { font-size: 0.8rem; font-weight: 500; color: var(--text); }
-    .badge-text span { color: var(--muted); display: block; font-size: 0.7rem; font-weight: 300; }
-
-    /* ── STATS BAR ── */
-    .stats-bar {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 3rem 4rem;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: var(--border);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .stat {
-      background: var(--bg);
-      padding: 2rem 3rem;
-      text-align: center;
-    }
-
-    .stat-num {
-      font-family: var(--font-display);
-      font-size: 2.5rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .stat-label {
-      color: var(--muted);
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-top: 0.25rem;
-    }
-
-    /* ── SECTIONS ── */
-    section { padding: 6rem 4rem; }
-
-    .section-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .section-tag {
-      font-size: 0.7rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 1rem;
-    }
-
-    .section-title {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-      margin-bottom: 1rem;
-    }
-
-    .section-sub {
-      color: var(--muted);
-      font-size: 1rem;
-      max-width: 480px;
-      line-height: 1.8;
-      font-weight: 300;
-    }
-
-    /* ── PROJECTS ── */
-    #projects { background: var(--bg); }
-
+    /* ═══════════════════════════════════════
+       PROJECTS
+    ═══════════════════════════════════════ */
     .projects-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-bottom: 3rem;
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 3rem; gap: 2rem; flex-wrap: wrap;
     }
 
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
+      gap: 1.25rem;
     }
 
-    .project-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
+    .card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      display: flex; flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35), 0 0 0 1px rgba(99,102,241,0.2);
+      border-color: rgba(99,102,241,0.25);
     }
 
-    .project-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 20px;
-      padding: 1px;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      opacity: 0;
-      transition: opacity 0.4s ease;
-    }
-
-    .project-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 24px 80px rgba(74,158,255,0.15), 0 8px 24px rgba(0,0,0,0.2);
-    }
-
-    .project-card:hover::before {
-      opacity: 1;
-    }
-
-    .project-thumb {
-      height: 200px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .project-thumb img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      transition: transform 0.4s, opacity 0.3s;
-    }
-
-    .project-card:hover .project-thumb img { 
-      transform: scale(1.08);
-      opacity: 0.9;
-    }
-
-    /* Placeholder gradient for projects without images */
-    .thumb-airways {
-      background: linear-gradient(135deg, #0d2137 0%, #1a4a7a 50%, #0d3459 100%);
+    .card-thumb {
+      height: 180px; position: relative; overflow: hidden;
       display: flex; align-items: center; justify-content: center;
     }
+    .card-thumb-icon { font-size: 3.5rem; opacity: 0.5; position: relative; z-index: 1; }
+    .card-thumb-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(22,22,29,0.95) 0%, transparent 60%);
+    }
 
-    .thumb-neobank {
-      background: linear-gradient(135deg, #0d2137 0%, #0f3d35 50%, #0a2a24 100%);
+    .card-year {
+      position: absolute; top: 0.875rem; right: 0.875rem; z-index: 2;
+      background: rgba(0,0,0,0.6); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 100px; padding: 0.2rem 0.7rem;
+      font-family: var(--mono); font-size: 0.68rem; color: var(--text2);
+    }
+
+    .card-body { padding: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; flex: 1; }
+
+    .card-title { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.02em; }
+
+    .card-desc { color: var(--text2); font-size: 0.83rem; line-height: 1.7; flex: 1; }
+
+    .card-stack { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+
+    .card-links { display: flex; gap: 0.6rem; margin-top: 0.25rem; flex-wrap: wrap; }
+
+    .link-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.78rem; font-weight: 600; text-decoration: none;
+      padding: 0.45rem 0.9rem; border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+    .link-btn-primary {
+      background: linear-gradient(135deg, var(--indigo), var(--cyan));
+      color: #fff; box-shadow: 0 2px 10px rgba(99,102,241,0.25);
+    }
+    .link-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(99,102,241,0.4); }
+    .link-btn-ghost {
+      background: var(--bg3); border: 1px solid var(--border2);
+      color: var(--text2);
+    }
+    .link-btn-ghost:hover { border-color: var(--indigo); color: var(--text); transform: translateY(-2px); }
+
+    /* ═══════════════════════════════════════
+       PARCOURS (TIMELINE)
+    ═══════════════════════════════════════ */
+    .parcours-layout {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; margin-top: 4rem;
+    }
+
+    .timeline { position: relative; }
+
+    .tl-group-label {
+      font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em;
+      color: var(--indigo); font-weight: 700; margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .tl-group-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    .tl-items { display: flex; flex-direction: column; gap: 0; }
+
+    .tl-item {
+      display: grid; grid-template-columns: 20px 1fr;
+      gap: 1rem; padding-bottom: 2rem; position: relative;
+    }
+    .tl-item:last-child { padding-bottom: 0; }
+
+    .tl-dot-col { display: flex; flex-direction: column; align-items: center; padding-top: 4px; }
+
+    .tl-dot {
+      width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--indigo), var(--cyan));
+      box-shadow: 0 0 0 3px rgba(99,102,241,0.15);
+    }
+    .tl-dot.stage { background: linear-gradient(135deg, var(--violet), var(--pink)); box-shadow: 0 0 0 3px rgba(167,139,250,0.15); }
+
+    .tl-line { flex: 1; width: 1px; background: linear-gradient(to bottom, rgba(99,102,241,0.3), transparent); margin-top: 4px; }
+    .tl-item:last-child .tl-line { display: none; }
+
+    .tl-content {}
+
+    .tl-date {
+      font-family: var(--mono); font-size: 0.68rem;
+      color: var(--indigo); font-weight: 500; letter-spacing: 0.05em;
+      margin-bottom: 0.3rem;
+    }
+    .tl-date.stage-date { color: var(--violet); }
+
+    .tl-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.2rem; }
+
+    .tl-sub { color: var(--text2); font-size: 0.82rem; margin-bottom: 0.6rem; }
+
+    .tl-desc { color: var(--text3); font-size: 0.8rem; line-height: 1.6; margin-bottom: 0.75rem; }
+
+    .tl-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+
+    .tl-tag {
+      background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.15);
+      border-radius: 4px; padding: 0.15rem 0.5rem;
+      font-size: 0.68rem; color: var(--violet); font-weight: 500;
+    }
+    .tl-tag.cyan { background: rgba(6,182,212,0.08); border-color: rgba(6,182,212,0.15); color: var(--cyan); }
+
+    .tl-link {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.75rem; font-weight: 600; color: var(--indigo);
+      text-decoration: none; margin-top: 0.5rem;
+      transition: color 0.2s, gap 0.2s;
+    }
+    .tl-link:hover { color: var(--cyan); gap: 0.6rem; }
+
+    /* ═══════════════════════════════════════
+       CERTIFICATIONS
+    ═══════════════════════════════════════ */
+    .certs-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem; margin-top: 3rem;
+    }
+
+    .cert-card {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 1.75rem;
+      display: flex; flex-direction: column; gap: 1rem;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    }
+    .cert-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+      border-color: rgba(99,102,241,0.2);
+    }
+
+    .cert-top { display: flex; align-items: center; gap: 1rem; }
+
+    .cert-icon {
+      width: 44px; height: 44px; border-radius: 10px;
       display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; flex-shrink: 0;
     }
 
-    .thumb-shopflow {
-      background: linear-gradient(135deg, #1a0d2e 0%, #2d1a4a 50%, #1a0d2e 100%);
+    .cert-name { font-size: 0.95rem; font-weight: 700; line-height: 1.3; }
+    .cert-issuer { font-size: 0.75rem; color: var(--text2); margin-top: 0.1rem; }
+
+    .cert-meta { display: flex; align-items: center; gap: 0.6rem; }
+
+    .cert-date {
+      font-family: var(--mono); font-size: 0.68rem; font-weight: 600;
+      padding: 0.2rem 0.6rem; border-radius: 4px;
+      background: rgba(99,102,241,0.1); color: var(--indigo);
+      border: 1px solid rgba(99,102,241,0.2);
+    }
+    .cert-topic { font-size: 0.75rem; color: var(--text2); }
+
+    .cert-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.75rem; font-weight: 600; color: var(--indigo);
+      text-decoration: none; transition: color 0.2s, gap 0.2s;
+      margin-top: auto;
+    }
+    .cert-link:hover { color: var(--cyan); gap: 0.6rem; }
+
+    /* ═══════════════════════════════════════
+       CONTACT
+    ═══════════════════════════════════════ */
+    .contact-wrap {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center; margin-top: 4rem;
+    }
+
+    .contact-left {}
+    .contact-left p { color: var(--text2); font-size: 1rem; line-height: 1.8; margin-bottom: 2rem; }
+
+    .contact-email-link {
+      display: block; font-size: 1.3rem; font-weight: 700;
+      background: linear-gradient(135deg, var(--indigo), var(--cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      text-decoration: none; letter-spacing: -0.02em;
+      transition: opacity 0.2s;
+      word-break: break-all;
+    }
+    .contact-email-link:hover { opacity: 0.8; }
+
+    .contact-socials { display: flex; gap: 0.75rem; margin-top: 2rem; flex-wrap: wrap; }
+
+    .social-btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.6rem 1.2rem; border-radius: var(--radius);
+      background: var(--bg3); border: 1.5px solid var(--border2);
+      color: var(--text2); text-decoration: none; font-size: 0.82rem; font-weight: 600;
+      transition: all 0.25s ease;
+    }
+    .social-btn:hover { border-color: var(--indigo); color: var(--text); transform: translateY(-2px); background: rgba(99,102,241,0.08); }
+
+    .contact-right {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 2.5rem;
+      position: relative; overflow: hidden;
+    }
+    .contact-right::before {
+      content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 60%; height: 2px;
+      background: linear-gradient(to right, transparent, var(--indigo), var(--cyan), transparent);
+    }
+
+    .contact-info-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1rem 0; border-bottom: 1px solid var(--border);
+    }
+    .contact-info-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .contact-info-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.15);
       display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
     }
 
-    .thumb-icon {
-      font-size: 4rem;
-      opacity: 0.6;
-    }
+    .contact-info-label { font-size: 0.7rem; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.2rem; }
+    .contact-info-val { font-size: 0.88rem; font-weight: 500; color: var(--text); }
 
-    .project-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(15,21,32,0.9) 0%, transparent 60%);
-    }
-
-    .project-badge {
-      position: absolute;
-      top: 1rem; right: 1rem;
-      background: rgba(0,0,0,0.7);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 24px;
-      padding: 0.4rem 0.9rem;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: var(--text);
-      text-transform: uppercase;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-    }
-
-    .project-body { padding: 1.5rem; }
-
-    .project-name {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-      letter-spacing: -0.01em;
-    }
-
-    .project-desc {
-      color: var(--muted);
-      font-size: 0.85rem;
-      line-height: 1.7;
-      margin-bottom: 1.25rem;
-      font-weight: 300;
-    }
-
-    .project-stack {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .stack-tag {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 0.25rem 0.6rem;
-      font-size: 0.7rem;
-      color: var(--muted);
-      font-weight: 500;
-      letter-spacing: 0.03em;
-    }
-
-    .stack-tag.accent { border-color: rgba(59,130,246,0.3); color: var(--accent); }
-    .stack-tag.accent2 { border-color: rgba(139,92,246,0.3); color: var(--accent2); }
-    .stack-tag.accent3 { border-color: rgba(236,72,153,0.3); color: var(--accent3); }
-
-    .project-links {
-      display: flex;
-      gap: 0.75rem;
-      position: relative;
-      z-index: 10;
-    }
-
-    .project-link {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.8rem;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.2s;
-      font-weight: 500;
-      cursor: pointer;
-      position: relative;
-      z-index: 10;
-    }
-
-    .project-link:hover { color: var(--accent); }
-
-    .project-link-primary {
-      background: linear-gradient(135deg, var(--accent), #2d7dd2);
-      color: #fff !important;
-      padding: 0.5rem 1rem;
-      border-radius: 6px;
-      transition: all 0.3s ease;
-      box-shadow: 0 2px 12px rgba(59,130,246,0.2);
-      cursor: pointer;
-      position: relative;
-      z-index: 10;
-    }
-
-    .project-link-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 20px rgba(59,130,246,0.4);
-      color: #fff !important;
-    }
-
-    /* ── ABOUT / SKILLS ── */
-    #about { background: var(--surface); }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 5rem;
-      align-items: start;
-    }
-
-    .skills-section { margin-top: 2rem; }
-
-    .skill-group { margin-bottom: 1.5rem; }
-
-    .skill-group-label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--accent2);
-      font-weight: 600;
-      margin-bottom: 0.75rem;
-    }
-
-    .skill-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .pill {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.4rem 0.9rem;
-      font-size: 0.8rem;
-      color: var(--text);
-      font-weight: 400;
-      transition: border-color 0.2s, color 0.2s;
-    }
-
-    .pill:hover { border-color: var(--accent); color: var(--accent); }
-
-    /* Timeline */
-    .timeline {
-      position: relative;
-      padding-left: 1.5rem;
-    }
-
-    .timeline::before {
-      content: '';
-      position: absolute;
-      left: 0; top: 8px; bottom: 0;
-      width: 1px;
-      background: linear-gradient(to bottom, var(--accent), transparent);
-    }
-
-    .timeline-item {
-      position: relative;
-      margin-bottom: 2rem;
-    }
-
-    .timeline-item::before {
-      content: '';
-      position: absolute;
-      left: -1.85rem; top: 6px;
-      width: 8px; height: 8px;
-      background: var(--accent);
-      border-radius: 50%;
-      box-shadow: 0 0 0 3px rgba(74,158,255,0.2);
-    }
-
-    .timeline-date {
-      font-size: 0.7rem;
-      color: var(--accent);
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 0.25rem;
-    }
-
-    .timeline-role {
-      font-family: var(--font-display);
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 0.25rem;
-    }
-
-    .timeline-company { color: var(--muted); font-size: 0.85rem; }
-
-    /* ── CONTACT ── */
-    #contact { background: var(--bg); }
-
-    .contact-card {
-      max-width: 700px;
-      margin: 3rem auto 0;
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 24px;
-      padding: 3.5rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
-    }
-
-    .contact-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 50%; transform: translateX(-50%);
-      width: 250px; height: 2px;
-      background: linear-gradient(to right, transparent, var(--accent), var(--accent2), transparent);
-    }
-
-    .contact-card::after {
-      content: '';
-      position: absolute;
-      top: -100px; right: -100px;
-      width: 200px; height: 200px;
-      background: radial-gradient(circle, rgba(74,158,255,0.05) 0%, transparent 70%);
-      border-radius: 50%;
-    }
-
-    .contact-email {
-      font-family: var(--font-display);
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: var(--text);
-      text-decoration: none;
-      display: block;
-      margin: 1.5rem 0;
-      transition: all 0.3s ease;
-      position: relative;
-      z-index: 1;
-    }
-
-    .contact-email:hover { 
-      color: var(--accent);
-      transform: scale(1.02);
-    }
-
-    .contact-links {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      margin-top: 2rem;
-    }
-
-    .social-link {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.7rem 1.4rem;
-      background: var(--surface2);
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .social-link::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(74,158,255,0.1), rgba(0,229,192,0.1));
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    .social-link:hover::before {
-      opacity: 1;
-    }
-
-    .social-link:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-3px);
-      box-shadow: 0 8px 24px rgba(74,158,255,0.2);
-    }
-
-    .social-link span {
-      position: relative;
-      z-index: 1;
-    }
-
-    .social-link svg {
-      position: relative;
-      z-index: 1;
-    }
-
-    /* ── FOOTER ── */
+    /* ═══════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════ */
     footer {
       border-top: 1px solid var(--border);
-      padding: 2rem 4rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: var(--muted);
-      font-size: 0.8rem;
+      padding: 2rem 5vw;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
     }
 
-    .footer-logo {
-      font-family: var(--font-display);
-      font-weight: 700;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+    .footer-brand { font-weight: 700; font-size: 0.9rem; letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--indigo), var(--cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .footer-copy { font-size: 0.78rem; color: var(--text3); }
+    .footer-gh { font-size: 0.78rem; color: var(--text3); text-decoration: none; transition: color 0.2s; }
+    .footer-gh:hover { color: var(--indigo); }
+
+    /* ═══════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; padding-top: 90px; }
+      .hero-photo-side { display: none; }
+      .parcours-layout { grid-template-columns: 1fr; gap: 3rem; }
+      .contact-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
     }
 
-    /* ── ANIMATIONS ── */
-    .fade-up {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-
-    .fade-up.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ── UPLOAD SECTION ── */
-    .upload-note {
-      background: var(--surface2);
-      border: 1px dashed rgba(74,158,255,0.3);
-      border-radius: 10px;
-      padding: 1rem 1.5rem;
-      font-size: 0.8rem;
-      color: var(--muted);
-      text-align: center;
-      margin-top: 1rem;
-    }
-
-    /* ── MOBILE ── */
-    @media (max-width: 900px) {
-      nav { padding: 1.2rem 1.5rem; }
+    @media (max-width: 768px) {
       .nav-links { display: none; }
-      .hero { padding: 7rem 1.5rem 3rem; }
-      .hero-grid { grid-template-columns: 1fr; text-align: center; }
-      .hero-photo-wrap { display: none; }
-      .hero-label { justify-content: center; }
-      .hero-actions { justify-content: center; }
-      .stats-bar { grid-template-columns: 1fr; }
-      section { padding: 4rem 1.5rem; }
-      .projects-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .nav-toggle { display: flex; flex-direction: column; }
+      .stats-inner { grid-template-columns: repeat(2,1fr); }
+      .stat-item:nth-child(2) { border-right: none; }
       .projects-grid { grid-template-columns: 1fr; }
-      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+      .skills-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+      .skill-row { flex-direction: column; gap: 0.4rem; }
+      .skill-cat { min-width: unset; padding-top: 0; }
+      .section { padding: 5rem 1.25rem; }
+      footer { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .stats-inner { grid-template-columns: 1fr 1fr; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+      .hero h1 { font-size: 2.5rem; }
+      .certs-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- NAV -->
+  <div class="glow-1"></div>
+  <div class="glow-2"></div>
+
+  <!-- ════════════ NAV ════════════ -->
   <nav>
-    <div class="nav-logo">Feryel Guehis</div>
+    <a class="nav-logo" href="#">Feryel Guehis</a>
     <ul class="nav-links">
-      <li><a href="#about">À propos</a></li>
+      <li><a href="#skills">Compétences</a></li>
       <li><a href="#projects">Projets</a></li>
-      <li><a href="#stage">Stage</a></li>
+      <li><a href="#parcours">Parcours</a></li>
       <li><a href="#certifications">Certifications</a></li>
       <li><a href="#contact" class="nav-cta">Contact</a></li>
     </ul>
+    <button class="nav-toggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
   </nav>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="blob2"></div>
-    <div class="hero-grid">
-      <div>
-        <p class="hero-label">Étudiante en Génie Logiciel</p>
+  <!-- ════════════ HERO ════════════ -->
+  <section style="padding-top:64px">
+    <div class="hero">
+      <div class="hero-content fade-in">
+        <div class="hero-eyebrow">Disponible pour stages &amp; opportunités</div>
         <h1>
           Feryel<br>
-          <span class="gradient-text">Guehis</span>
+          <span class="gradient">Guehis</span>
         </h1>
+        <p class="hero-subtitle mono">// Développeuse Full-Stack · IoT · Mobile</p>
         <p class="hero-desc">
-          Étudiante en 3ème année Génie Logiciel et Systèmes d'Information à la Faculté des Sciences de Monastir. Passionnée par le développement web full-stack et la création d'applications innovantes.
+          Étudiante en 3ème année Génie Logiciel à la Faculté des Sciences de Monastir. Je conçois des applications web et mobiles, de l'API à l'interface, avec un goût pour les projets utiles et bien finis.
         </p>
         <div class="hero-actions">
-          <a href="#projects" class="btn-primary"><span>Voir mes projets</span></a>
-          <a href="#contact" class="btn-ghost"><span>Me contacter</span></a>
-          <a href="CV-Feryel-Guehis.pdf" download class="btn-ghost" style="display:flex;align-items:center;gap:0.5rem;">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span>Télécharger CV</span>
+          <a href="#projects" class="btn btn-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="8 21 12 17 16 21"/></svg>
+            Voir mes projets
           </a>
+          <a href="CV-Feryel-Guehis.pdf" download class="btn btn-outline">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Télécharger CV
+          </a>
+          <a href="#contact" class="btn btn-outline">Me contacter</a>
         </div>
       </div>
 
-      <div class="hero-photo-wrap">
-        <div class="hero-photo-frame">
-          <img
-            class="hero-photo"
-            src="feryel.png"
-            alt="Feryel Guehis"
-          />
-        </div>
-        <div class="hero-badge">
-          <div class="badge-dot"></div>
-          <div class="badge-text">
-            Étudiante
-            <span>FSM - Monastir, Tunisia</span>
+      <div class="hero-photo-side fade-in" style="transition-delay:0.2s">
+        <div class="photo-deco"></div>
+        <div class="photo-container">
+          <div class="photo-border">
+            <div class="photo-inner">
+              <img src="feryel.png" alt="Feryel Guehis" />
+            </div>
+          </div>
+          <div class="photo-tag">
+            <div class="photo-tag-dot"></div>
+            <div class="photo-tag-text">
+              Étudiante en Génie Logiciel
+              <small>Faculté des Sciences de Monastir</small>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- STATS BAR -->
-  <div class="stats-bar">
-    <div class="stat fade-up">
-      <div class="stat-num">4+</div>
-      <div class="stat-label">Projets réalisés</div>
-    </div>
-    <div class="stat fade-up" style="transition-delay:0.1s">
-      <div class="stat-num">5+</div>
-      <div class="stat-label">Technologies maîtrisées</div>
-    </div>
-    <div class="stat fade-up" style="transition-delay:0.2s">
-      <div class="stat-num">100%</div>
-      <div class="stat-label">Passion & commitment</div>
+  <!-- ════════════ STATS ════════════ -->
+  <div class="stats-strip">
+    <div class="stats-inner">
+      <div class="stat-item fade-in">
+        <span class="stat-val">5</span>
+        <span class="stat-lbl">Projets réalisés</span>
+      </div>
+      <div class="stat-item fade-in" style="transition-delay:0.1s">
+        <span class="stat-val">30+</span>
+        <span class="stat-lbl">Technologies</span>
+      </div>
+      <div class="stat-item fade-in" style="transition-delay:0.2s">
+        <span class="stat-val">5</span>
+        <span class="stat-lbl">Certifications</span>
+      </div>
+      <div class="stat-item fade-in" style="transition-delay:0.3s">
+        <span class="stat-val">1</span>
+        <span class="stat-lbl">Stage en entreprise</span>
+      </div>
     </div>
   </div>
 
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="section-inner">
+  <!-- ════════════ SKILLS ════════════ -->
+  <section class="section section-alt" id="skills">
+    <div class="section-wrap">
+      <p class="section-label">Compétences</p>
+      <h2 class="section-heading">Stack <span class="gradient">technique</span></h2>
+
+      <div class="skills-layout">
+        <div class="skills-intro fade-in">
+          <p>Une base solide en développement full-stack, complétée par l'IoT, le mobile et les outils DevOps modernes.</p>
+          <p>Du front au back, de la base de données au déploiement, je couvre l'ensemble du cycle de développement d'une application.</p>
+        </div>
+
+        <div class="skills-grid fade-in" style="transition-delay:0.15s">
+          <div class="skill-row">
+            <div class="skill-cat">Langages</div>
+            <div class="skill-tags">
+              <span class="tag hi">JavaScript</span>
+              <span class="tag hi2">Python</span>
+              <span class="tag hi">Java</span>
+              <span class="tag">C</span>
+              <span class="tag">C++</span>
+              <span class="tag hi2">Dart</span>
+              <span class="tag">HTML/CSS</span>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-cat">Frontend</div>
+            <div class="skill-tags">
+              <span class="tag hi">Next.js</span>
+              <span class="tag hi">React</span>
+              <span class="tag">Redux Toolkit</span>
+              <span class="tag hi2">Tailwind CSS</span>
+              <span class="tag">Bootstrap</span>
+              <span class="tag hi2">Flutter</span>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-cat">Backend</div>
+            <div class="skill-tags">
+              <span class="tag hi">Node.js</span>
+              <span class="tag hi">Express.js</span>
+              <span class="tag hi3">Spring Boot</span>
+              <span class="tag hi2">FastAPI</span>
+              <span class="tag">REST API</span>
+              <span class="tag">JWT</span>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-cat">Bases de données</div>
+            <div class="skill-tags">
+              <span class="tag hi">MongoDB</span>
+              <span class="tag hi">PostgreSQL</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">Oracle</span>
+              <span class="tag">SQLite</span>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-cat">DevOps & Outils</div>
+            <div class="skill-tags">
+              <span class="tag hi">Git</span>
+              <span class="tag hi">GitHub</span>
+              <span class="tag hi2">Docker</span>
+              <span class="tag">Vercel</span>
+              <span class="tag">Render</span>
+              <span class="tag">Cloudflare</span>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-cat">IoT & Protocoles</div>
+            <div class="skill-tags">
+              <span class="tag hi3">ESP32</span>
+              <span class="tag hi3">MQTT</span>
+              <span class="tag">C++</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ PROJECTS ════════════ -->
+  <section class="section" id="projects">
+    <div class="section-wrap">
       <div class="projects-header">
         <div>
-          <p class="section-tag">Portfolio</p>
-          <h2 class="section-title">Mes <span class="gradient-text">projets</span></h2>
-          <p class="section-sub">Des applications que j'ai construites de A à Z.</p>
+          <p class="section-label">Portfolio</p>
+          <h2 class="section-heading">Mes <span class="gradient">projets</span></h2>
+          <p class="section-desc">Des applications construites de A à Z, déployées et accessibles en ligne.</p>
         </div>
-        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
-          <a href="https://github.com/firyal67" target="_blank" class="btn-ghost">
-            Voir sur GitHub →
-          </a>
-          <a href="mailto:feryelguehis86@gmail.com" class="btn-ghost" style="display:flex;align-items:center;gap:0.5rem;">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            Email
-          </a>
-        </div>
+        <a href="https://github.com/firyal67" target="_blank" class="btn btn-outline">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+          Tous les dépôts
+        </a>
       </div>
 
       <div class="projects-grid">
 
-        <!-- Project 1: Guérir Ensemble -->
-        <div class="project-card fade-up">
-          <div class="project-thumb" style="background: linear-gradient(135deg, #0d2e1a 0%, #1a5c35 50%, #0d3d22 100%); display:flex; align-items:center; justify-content:center;">
-            <span class="thumb-icon">🏥</span>
-            <div class="project-overlay"></div>
+        <!-- Guérir Ensemble -->
+        <div class="card fade-in">
+          <div class="card-thumb" style="background:linear-gradient(135deg,#0d2e1a,#1a5c35,#0d3d22)">
+            <span class="card-thumb-icon">🏥</span>
+            <div class="card-thumb-overlay"></div>
+            <span class="card-year">2025</span>
           </div>
-          <div class="project-badge">2025</div>
-          <div class="project-body">
-            <div class="project-name">Guérir Ensemble</div>
-            <p class="project-desc">
-              Site web statique dédié à la sensibilisation, l'information et la mobilisation autour du cancer du sein, ciblant principalement un public féminin tunisien et francophone.
-            </p>
-            <div class="project-stack">
-              <span class="stack-tag accent">HTML</span>
-              <span class="stack-tag">CSS</span>
-              <span class="stack-tag accent3">JavaScript</span>
+          <div class="card-body">
+            <div class="card-title">Guérir Ensemble</div>
+            <p class="card-desc">Site web statique de sensibilisation, d'information et de mobilisation autour du cancer du sein, destiné au public féminin tunisien et francophone.</p>
+            <div class="card-stack">
+              <span class="tag hi">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag hi3">JavaScript</span>
             </div>
-            <div class="project-links">
-              <a href="https://guerir-ensemble.feryelguehis86.workers.dev" target="_blank" class="project-link project-link-primary">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            <div class="card-links">
+              <a href="https://guerir-ensemble.feryelguehis86.workers.dev" target="_blank" class="link-btn link-btn-primary">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                 Voir le site
               </a>
-              <a href="https://github.com/firyal67/Guerir-Ensemble" target="_blank" class="project-link">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
-                Code source
+              <a href="https://github.com/firyal67/Guerir-Ensemble" target="_blank" class="link-btn link-btn-ghost">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+                Code
               </a>
             </div>
           </div>
         </div>
 
-        <!-- Project 2: Smartmediasearch -->
-        <div class="project-card fade-up" style="transition-delay:0.15s">
-          <div class="project-thumb" style="background: linear-gradient(135deg, #0d1a2e 0%, #1a3a5c 50%, #0d2440 100%); display:flex; align-items:center; justify-content:center;">
-            <span class="thumb-icon">🔍</span>
-            <div class="project-overlay"></div>
+        <!-- Smartmediasearch -->
+        <div class="card fade-in" style="transition-delay:0.1s">
+          <div class="card-thumb" style="background:linear-gradient(135deg,#0d1a2e,#1a3a5c,#0d2440)">
+            <span class="card-thumb-icon">🔍</span>
+            <div class="card-thumb-overlay"></div>
+            <span class="card-year">2026</span>
           </div>
-          <div class="project-badge">2026</div>
-          <div class="project-body">
-            <div class="project-name">Smartmediasearch</div>
-            <p class="project-desc">
-              Moteur de recherche mobile permettant d'indexer et de retrouver des informations multimédias. Développé avec Flutter et un backend Python/FastAPI, déployé sur Cloudflare Pages et Render.
-            </p>
-            <div class="project-stack">
-              <span class="stack-tag accent">Flutter</span>
-              <span class="stack-tag">Dart</span>
-              <span class="stack-tag accent2">Python</span>
-              <span class="stack-tag">FastAPI</span>
-              <span class="stack-tag">SQLite</span>
+          <div class="card-body">
+            <div class="card-title">Smartmediasearch</div>
+            <p class="card-desc">Moteur de recherche mobile pour indexer et retrouver des informations multimédias. Flutter côté client, backend Python/FastAPI, déployé sur Cloudflare et Render.</p>
+            <div class="card-stack">
+              <span class="tag hi">Flutter</span>
+              <span class="tag">Dart</span>
+              <span class="tag hi2">Python</span>
+              <span class="tag hi2">FastAPI</span>
+              <span class="tag">SQLite</span>
             </div>
-            <div class="project-links">
-              <a href="https://floral-cell-8b2a.feryelguehis86.workers.dev" target="_blank" class="project-link project-link-primary">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            <div class="card-links">
+              <a href="https://floral-cell-8b2a.feryelguehis86.workers.dev" target="_blank" class="link-btn link-btn-primary">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                 Voir le site
               </a>
-              <a href="https://github.com/firyal67/Smartmediasearch" target="_blank" class="project-link">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
-                Code source
+              <a href="https://github.com/firyal67/Smartmediasearch" target="_blank" class="link-btn link-btn-ghost">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+                Code
               </a>
             </div>
           </div>
         </div>
 
-        <!-- Project 3: ShopFlow -->
-        <div class="project-card fade-up" style="transition-delay:0.3s">
-          <div class="project-thumb thumb-shopflow">
-            <img src="shopflow-preview.png" alt="ShopFlow" onerror="this.style.display='none'" />
-            <span class="thumb-icon">🛒</span>
-            <div class="project-overlay"></div>
+        <!-- ShopFlow -->
+        <div class="card fade-in" style="transition-delay:0.2s">
+          <div class="card-thumb" style="background:linear-gradient(135deg,#1a0d2e,#2d1a4a,#1a0d2e)">
+            <span class="card-thumb-icon">🛒</span>
+            <div class="card-thumb-overlay"></div>
+            <span class="card-year">2026</span>
           </div>
-          <div class="project-badge">2026</div>
-          <div class="project-body">
-            <div class="project-name">ShopFlow</div>
-            <p class="project-desc">
-              Plateforme e-commerce complète permettant à des vendeurs de publier leurs produits et à des clients d'effectuer des achats en ligne : catalogue, panier, commandes, paiement simulé et gestion des stocks.
-            </p>
-            <div class="project-stack">
-              <span class="stack-tag accent">Next.js</span>
-              <span class="stack-tag accent3">Spring Boot</span>
-              <span class="stack-tag">Java</span>
+          <div class="card-body">
+            <div class="card-title">ShopFlow</div>
+            <p class="card-desc">Plateforme e-commerce complète : les vendeurs publient leurs produits, les clients achètent en ligne. Catalogue, panier, commandes, paiement simulé et gestion des stocks.</p>
+            <div class="card-stack">
+              <span class="tag hi">Next.js</span>
+              <span class="tag hi3">Spring Boot</span>
+              <span class="tag">Java</span>
+              <span class="tag">PostgreSQL</span>
             </div>
-            <div class="project-links">
-              <a href="https://shopflow-feryel.vercel.app" target="_blank" class="project-link project-link-primary">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            <div class="card-links">
+              <a href="https://shopflow-feryel.vercel.app" target="_blank" class="link-btn link-btn-primary">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                 Voir le site
               </a>
-              <a href="https://github.com/firyal67/Shopflow" target="_blank" class="project-link">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+              <a href="https://github.com/firyal67/Shopflow" target="_blank" class="link-btn link-btn-ghost">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+                Code
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIOLA -->
+        <div class="card fade-in" style="transition-delay:0.3s">
+          <div class="card-thumb" style="background:linear-gradient(135deg,#0d1a0d,#1a4a2e,#0d2e1a)">
+            <span class="card-thumb-icon">⌚</span>
+            <div class="card-thumb-overlay"></div>
+            <span class="card-year">2026</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">VIOLA — Bracelet IoT</div>
+            <p class="card-desc">Solution IoT de suivi des personnes atteintes d'Alzheimer : bracelet connecté et application web pour les aidants, avec localisation GPS et alertes en cas de situation à risque.</p>
+            <div class="card-stack">
+              <span class="tag hi">React</span>
+              <span class="tag hi">Node.js</span>
+              <span class="tag hi3">ESP32</span>
+              <span class="tag hi3">MQTT</span>
+              <span class="tag hi2">Docker</span>
+              <span class="tag">PostgreSQL</span>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/firyal67" target="_blank" class="link-btn link-btn-ghost">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
                 Code source
               </a>
             </div>
           </div>
         </div>
 
-        <!-- Project 4: VIOLA -->
-        <div class="project-card fade-up" style="transition-delay:0.45s">
-          <div class="project-thumb" style="background: linear-gradient(135deg, #0d1a0d 0%, #1a4a2e 50%, #0d2e1a 100%); display:flex; align-items:center; justify-content:center;">
-            <span class="thumb-icon">⌚</span>
-            <div class="project-overlay"></div>
+        <!-- Lost & Found -->
+        <div class="card fade-in" style="transition-delay:0.4s">
+          <div class="card-thumb" style="background:linear-gradient(135deg,#1a0d1a,#4a1a4a,#2d0d2d)">
+            <span class="card-thumb-icon">📍</span>
+            <div class="card-thumb-overlay"></div>
+            <span class="card-year">2026</span>
           </div>
-          <div class="project-badge">2026</div>
-          <div class="project-body">
-            <div class="project-name">VIOLA — Bracelet IoT</div>
-            <p class="project-desc">
-              Solution IoT de suivi des personnes atteintes d'Alzheimer : bracelet connecté et application web pour les aidants, avec localisation GPS et alertes en cas de situation à risque.
-            </p>
-            <div class="project-stack">
-              <span class="stack-tag accent">React</span>
-              <span class="stack-tag accent2">Node.js</span>
-              <span class="stack-tag">ESP32</span>
-              <span class="stack-tag">MQTT</span>
-              <span class="stack-tag accent3">Docker</span>
-              <span class="stack-tag">PostgreSQL</span>
+          <div class="card-body">
+            <div class="card-title">Lost &amp; Found Tunisia</div>
+            <p class="card-desc">Plateforme de déclaration et de recherche d'objets perdus et trouvés en Tunisie : signalement, chat en temps réel, matching intelligent et espace d'administration.</p>
+            <div class="card-stack">
+              <span class="tag hi">Next.js</span>
+              <span class="tag">Redux</span>
+              <span class="tag hi">Node.js</span>
+              <span class="tag">Express</span>
+              <span class="tag hi">MongoDB</span>
+              <span class="tag">Socket.IO</span>
             </div>
-            <div class="project-links">
-              <a href="https://github.com/firyal67" target="_blank" class="project-link project-link-primary">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
-                Code source
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 5: Lost & Found -->
-        <div class="project-card fade-up" style="transition-delay:0.6s">
-          <div class="project-thumb" style="background: linear-gradient(135deg, #1a0d1a 0%, #4a1a4a 50%, #2d0d2d 100%); display:flex; align-items:center; justify-content:center;">
-            <span class="thumb-icon">📍</span>
-            <div class="project-overlay"></div>
-          </div>
-          <div class="project-badge">2026</div>
-          <div class="project-body">
-            <div class="project-name">Lost & Found Tunisia</div>
-            <p class="project-desc">
-              Plateforme web de déclaration et recherche d'objets perdus et trouvés en Tunisie. Fonctionnalités : signalement, chat en temps réel, matching intelligent et administration.
-            </p>
-            <div class="project-stack">
-              <span class="stack-tag accent">Next.js</span>
-              <span class="stack-tag">Redux</span>
-              <span class="stack-tag accent2">Node.js</span>
-              <span class="stack-tag">Express</span>
-              <span class="stack-tag accent3">MongoDB</span>
-              <span class="stack-tag">Socket.IO</span>
-            </div>
-            <div class="project-links">
-              <a href="https://frontend-woad-nine-29.vercel.app" target="_blank" class="project-link project-link-primary">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            <div class="card-links">
+              <a href="https://frontend-woad-nine-29.vercel.app" target="_blank" class="link-btn link-btn-primary">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                 Voir le site
               </a>
-              <a href="https://github.com/firyal67/lost-and-found" target="_blank" class="project-link">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
-                Code source
+              <a href="https://github.com/firyal67/lost-and-found" target="_blank" class="link-btn link-btn-ghost">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+                Code
               </a>
             </div>
           </div>
         </div>
 
-      </div>
-
-      
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="section-inner">
-      <div class="about-grid">
-        <div>
-          <p class="section-tag">À propos</p>
-          <h2 class="section-title">Étudiante en<br><span class="gradient-text">Génie Logiciel</span></h2>
-          <p class="section-sub" style="margin-bottom:2rem">
-            Étudiante en 3ème année Génie Logiciel et Systèmes d'Information à la Faculté des Sciences de Monastir. Passionnée par le développement web full-stack, je combine créativité et rigueur technique pour construire des applications innovantes.
-          </p>
-
-          <div class="timeline">
-            <div class="timeline-item">
-              <div class="timeline-date">2024 — 2027</div>
-              <div class="timeline-role">Licence en Génie Logiciel</div>
-              <div class="timeline-company">Faculté des Sciences de Monastir</div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-date">2026</div>
-              <div class="timeline-role">VIOLA — Bracelet IoT Alzheimer</div>
-              <div class="timeline-company">ESP32, MQTT, React, Node.js, Docker</div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-date">2026</div>
-              <div class="timeline-role">ShopFlow — Next.js + Spring Boot</div>
-              <div class="timeline-company">Plateforme e-commerce complète</div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-date">2026</div>
-              <div class="timeline-role">Lost & Found Tunisia — Next.js + Express</div>
-              <div class="timeline-company">Plateforme d'objets perdus et trouvés</div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-date">2026</div>
-              <div class="timeline-role">Smartmediasearch — Flutter + FastAPI</div>
-              <div class="timeline-company">Application de recherche multimédia intelligente</div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-date">2025</div>
-              <div class="timeline-role">Guérir Ensemble — HTML/CSS/JS</div>
-              <div class="timeline-company">Plateforme de santé collaborative</div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-date">2024</div>
-              <div class="timeline-role">Baccalauréat Sciences Expérimentales</div>
-              <div class="timeline-company">Tunisie — Mention assez bien · Début du parcours en informatique</div>
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <div class="skills-section">
-            <div class="skill-group">
-              <div class="skill-group-label">Langages</div>
-              <div class="skill-pills">
-                <span class="pill">JavaScript</span>
-                <span class="pill">Python</span>
-                <span class="pill">Java</span>
-                <span class="pill">C</span>
-                <span class="pill">C++</span>
-                <span class="pill">Dart</span>
-                <span class="pill">HTML/CSS</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <div class="skill-group-label">Frontend</div>
-              <div class="skill-pills">
-                <span class="pill">Next.js</span>
-                <span class="pill">React</span>
-                <span class="pill">Redux Toolkit</span>
-                <span class="pill">Tailwind CSS</span>
-                <span class="pill">Bootstrap</span>
-                <span class="pill">Flutter</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <div class="skill-group-label">Backend</div>
-              <div class="skill-pills">
-                <span class="pill">Node.js</span>
-                <span class="pill">Express.js</span>
-                <span class="pill">Spring Boot</span>
-                <span class="pill">FastAPI</span>
-                <span class="pill">REST API</span>
-                <span class="pill">JWT</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <div class="skill-group-label">Bases de données</div>
-              <div class="skill-pills">
-                <span class="pill">MongoDB</span>
-                <span class="pill">PostgreSQL</span>
-                <span class="pill">MySQL</span>
-                <span class="pill">Oracle</span>
-                <span class="pill">SQLite</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <div class="skill-group-label">Outils & DevOps</div>
-              <div class="skill-pills">
-                <span class="pill">Git</span>
-                <span class="pill">GitHub</span>
-                <span class="pill">Docker</span>
-                <span class="pill">Vercel</span>
-                <span class="pill">Render</span>
-                <span class="pill">Cloudflare</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <div class="skill-group-label">IoT & Protocoles</div>
-              <div class="skill-pills">
-                <span class="pill">ESP32</span>
-                <span class="pill">MQTT</span>
-                <span class="pill">C++</span>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- STAGE -->
-  <section id="stage">
-    <div class="section-inner">
-      <p class="section-tag">Expérience</p>
-      <h2 class="section-title">Mon <span class="gradient-text">stage</span></h2>
-      <p class="section-sub" style="margin-bottom:2.5rem">Une expérience en entreprise qui m'a permis de me professionnaliser.</p>
+  <!-- ════════════ PARCOURS ════════════ -->
+  <section class="section section-alt" id="parcours">
+    <div class="section-wrap">
+      <p class="section-label">Expérience &amp; Formation</p>
+      <h2 class="section-heading">Mon <span class="gradient">parcours</span></h2>
 
-      <div class="projects-grid">
-        <div class="project-card fade-up">
-          <div class="project-thumb" style="background: linear-gradient(135deg, #0d2137 0%, #1a4a7a 50%, #0d3459 100%); display:flex; align-items:center; justify-content:center;">
-            <span class="thumb-icon">👩‍💻</span>
-            <div class="project-overlay"></div>
-          </div>
-          <div class="project-badge">2026</div>
-          <div class="project-body">
-            <div class="project-name">DevSync — Stage IT</div>
-            <p class="project-desc">
-              Stage d'un mois au sein du département IT chez DevSync à Zaghouan (1 – 31 Juil. 2026). Développement d'une application web full-stack, conception d'API REST pour la gestion des données et mise en place de l'authentification des utilisateurs.
-            </p>
-            <div class="project-stack">
-              <span class="stack-tag accent">Next.js</span>
-              <span class="stack-tag accent2">Node.js</span>
-              <span class="stack-tag">Express.js</span>
-              <span class="stack-tag accent3">MongoDB</span>
-              <span class="stack-tag">REST API</span>
-              <span class="stack-tag">Auth</span>
-            </div>
-            <div class="project-links">
-              <a href="certificat-stage.pdf" download class="project-link project-link-primary">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                Télécharger PDF
-              </a>
-              <a href="https://devsync-agency.com" target="_blank" class="project-link">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                DevSync
-              </a>
+      <div class="parcours-layout">
+
+        <!-- EXPÉRIENCE -->
+        <div class="timeline fade-in">
+          <div class="tl-group-label">Expérience professionnelle</div>
+          <div class="tl-items">
+            <div class="tl-item">
+              <div class="tl-dot-col">
+                <div class="tl-dot stage"></div>
+                <div class="tl-line"></div>
+              </div>
+              <div class="tl-content">
+                <div class="tl-date stage-date">1 – 31 juil. 2026</div>
+                <div class="tl-title">Stagiaire en développement logiciel</div>
+                <div class="tl-sub">DevSync · Zaghouan</div>
+                <div class="tl-desc">
+                  Développement d'une application web full-stack, conception et implémentation d'API REST pour la gestion des données, et mise en place de l'authentification des utilisateurs.
+                </div>
+                <div class="tl-tags">
+                  <span class="tl-tag">Next.js</span>
+                  <span class="tl-tag">Node.js</span>
+                  <span class="tl-tag">Express.js</span>
+                  <span class="tl-tag cyan">MongoDB</span>
+                  <span class="tl-tag">REST API</span>
+                  <span class="tl-tag">Auth</span>
+                </div>
+                <a href="certificat-stage.pdf" download class="tl-link">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Attestation de stage (PDF)
+                </a>
+              </div>
             </div>
           </div>
         </div>
+
+        <!-- FORMATION -->
+        <div class="timeline fade-in" style="transition-delay:0.15s">
+          <div class="tl-group-label">Formation</div>
+          <div class="tl-items">
+            <div class="tl-item">
+              <div class="tl-dot-col">
+                <div class="tl-dot"></div>
+                <div class="tl-line"></div>
+              </div>
+              <div class="tl-content">
+                <div class="tl-date">2024 — 2027</div>
+                <div class="tl-title">Licence en sciences informatiques</div>
+                <div class="tl-sub">Faculté des Sciences de Monastir</div>
+                <div class="tl-desc">Génie Logiciel et Systèmes d'Information. Actuellement en 3ème année.</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot-col">
+                <div class="tl-dot"></div>
+                <div class="tl-line"></div>
+              </div>
+              <div class="tl-content">
+                <div class="tl-date">2024</div>
+                <div class="tl-title">Baccalauréat Sciences Expérimentales</div>
+                <div class="tl-sub">Tunisie · Mention assez bien</div>
+                <div class="tl-desc">Début du parcours en informatique.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
 
-  <!-- CERTIFICATIONS -->
-  <section id="certifications" style="background: var(--bg);">
-    <div class="section-inner">
-      <p class="section-tag">Certifications</p>
-      <h2 class="section-title">Mes <span class="gradient-text">certifications</span></h2>
+  <!-- ════════════ CERTIFICATIONS ════════════ -->
+  <section class="section" id="certifications">
+    <div class="section-wrap">
+      <p class="section-label">Certifications</p>
+      <h2 class="section-heading">Formations <span class="gradient">certifiantes</span></h2>
 
-      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem; margin-top:2.5rem;">
+      <div class="certs-grid">
 
         <!-- Linux Unhatched -->
-        <div class="fade-up" style="background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:1.75rem; display:flex; flex-direction:column; gap:0.75rem; transition: transform 0.3s, box-shadow 0.3s;">
-          <div style="display:flex; align-items:center; gap:0.75rem;">
-            <div style="width:42px; height:42px; border-radius:10px; background:linear-gradient(135deg,#f97316,#ea580c); display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0;">🐧</div>
+        <div class="cert-card fade-in">
+          <div class="cert-top">
+            <div class="cert-icon" style="background:linear-gradient(135deg,rgba(249,115,22,0.15),rgba(234,88,12,0.15)); border:1px solid rgba(249,115,22,0.2)">🐧</div>
             <div>
-              <div style="font-family:var(--font-display); font-weight:700; font-size:1rem;">Linux Unhatched</div>
-              <div style="color:var(--muted); font-size:0.78rem;">Cisco Networking Academy · FSM Monastir</div>
+              <div class="cert-name">Linux Unhatched</div>
+              <div class="cert-issuer">Cisco Networking Academy · FSM Monastir</div>
             </div>
           </div>
-          <div style="display:flex; align-items:center; gap:0.5rem;">
-            <span style="background:var(--surface2); border:1px solid var(--border); border-radius:4px; padding:0.2rem 0.6rem; font-size:0.7rem; color:var(--accent); font-weight:600;">Oct 2024</span>
-            <span style="color:var(--muted); font-size:0.78rem;">Initiation au système Linux</span>
+          <div class="cert-meta">
+            <span class="cert-date">Oct. 2024</span>
+            <span class="cert-topic">Initiation au système Linux · 8h</span>
           </div>
-          <a href="certificat-linux-unhatched.pdf" target="_blank" style="display:inline-flex; align-items:center; gap:0.4rem; font-size:0.78rem; color:var(--accent); text-decoration:none; font-weight:600; margin-top:0.25rem; transition:opacity 0.2s;" onmouseover="this.style.opacity='0.75'" onmouseout="this.style.opacity='1'">
+          <a href="certificat-linux-unhatched.pdf" target="_blank" class="cert-link">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            Voir le certificat
+            Voir le certificat →
           </a>
         </div>
 
-        <!-- Intro to AI & Generative AI -->
-        <div class="fade-up" style="background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:1.75rem; display:flex; flex-direction:column; gap:0.75rem; transition: transform 0.3s, box-shadow 0.3s; transition-delay:0.15s;">
-          <div style="display:flex; align-items:center; gap:0.75rem;">
-            <div style="width:42px; height:42px; border-radius:10px; background:linear-gradient(135deg,#8b5cf6,#6d28d9); display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0;">🤖</div>
+        <!-- Intro to AI -->
+        <div class="cert-card fade-in" style="transition-delay:0.1s">
+          <div class="cert-top">
+            <div class="cert-icon" style="background:linear-gradient(135deg,rgba(139,92,246,0.15),rgba(109,40,217,0.15)); border:1px solid rgba(139,92,246,0.2)">🤖</div>
             <div>
-              <div style="font-family:var(--font-display); font-weight:700; font-size:1rem;">Intro to AI & Generative AI</div>
-              <div style="color:var(--muted); font-size:0.78rem;">Udacity / Nomu Al Ghurair · TechUp Explorer</div>
+              <div class="cert-name">Intro to AI &amp; Generative AI</div>
+              <div class="cert-issuer">Udacity · Nomu Al Ghurair · TechUp Explorer</div>
             </div>
           </div>
-          <div style="display:flex; align-items:center; gap:0.5rem;">
-            <span style="background:var(--surface2); border:1px solid var(--border); border-radius:4px; padding:0.2rem 0.6rem; font-size:0.7rem; color:var(--accent2); font-weight:600;">Juin 2026</span>
-            <span style="color:var(--muted); font-size:0.78rem;">Intelligence Artificielle Générative</span>
+          <div class="cert-meta">
+            <span class="cert-date">Juin 2026</span>
+            <span class="cert-topic">Intelligence artificielle générative</span>
           </div>
-          <a href="https://www.udacity.com/certificate/e/debb8fcc-57a0-11f1-b30e-4b8deab432ce" target="_blank" style="display:inline-flex; align-items:center; gap:0.4rem; font-size:0.78rem; color:var(--accent2); text-decoration:none; font-weight:600; margin-top:0.25rem; transition:opacity 0.2s;" onmouseover="this.style.opacity='0.75'" onmouseout="this.style.opacity='1'">
+          <a href="https://www.udacity.com/certificate/e/debb8fcc-57a0-11f1-b30e-4b8deab432ce" target="_blank" class="cert-link">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            Vérifier le certificat
+            Vérifier le certificat →
           </a>
         </div>
 
-        <!-- What Is Generative AI? — LinkedIn Learning -->
-        <div class="fade-up" style="background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:1.75rem; display:flex; flex-direction:column; gap:0.75rem; transition: transform 0.3s, box-shadow 0.3s; transition-delay:0.3s;">
-          <div style="display:flex; align-items:center; gap:0.75rem;">
-            <div style="width:42px; height:42px; border-radius:10px; background:linear-gradient(135deg,#0a66c2,#004182); display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0;">✨</div>
+        <!-- What is Generative AI -->
+        <div class="cert-card fade-in" style="transition-delay:0.2s">
+          <div class="cert-top">
+            <div class="cert-icon" style="background:linear-gradient(135deg,rgba(10,102,194,0.15),rgba(0,65,130,0.15)); border:1px solid rgba(10,102,194,0.2)">✨</div>
             <div>
-              <div style="font-family:var(--font-display); font-weight:700; font-size:1rem;">What Is Generative AI?</div>
-              <div style="color:var(--muted); font-size:0.78rem;">LinkedIn Learning</div>
+              <div class="cert-name">What Is Generative AI?</div>
+              <div class="cert-issuer">LinkedIn Learning</div>
             </div>
           </div>
-          <div style="display:flex; align-items:center; gap:0.5rem;">
-            <span style="background:var(--surface2); border:1px solid var(--border); border-radius:4px; padding:0.2rem 0.6rem; font-size:0.7rem; color:var(--accent); font-weight:600;">Juil. 2026</span>
-            <span style="color:var(--muted); font-size:0.78rem;">IA Générative & LLMs · 1h03</span>
+          <div class="cert-meta">
+            <span class="cert-date">Juil. 2026</span>
+            <span class="cert-topic">IA générative &amp; LLMs · 1h03</span>
           </div>
-          <a href="certificat-linkedin-genai.pdf" target="_blank" style="display:inline-flex; align-items:center; gap:0.4rem; font-size:0.78rem; color:var(--accent); text-decoration:none; font-weight:600; margin-top:0.25rem; transition:opacity 0.2s;" onmouseover="this.style.opacity='0.75'" onmouseout="this.style.opacity='1'">
+          <a href="certificat-linkedin-genai.pdf" target="_blank" class="cert-link">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            Voir le certificat
+            Voir le certificat →
           </a>
         </div>
 
-        <!-- AI Skills Fest 2026 -->
-        <div class="fade-up" style="background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:1.75rem; display:flex; flex-direction:column; gap:0.75rem; transition: transform 0.3s, box-shadow 0.3s; transition-delay:0.45s;">
-          <div style="display:flex; align-items:center; gap:0.75rem;">
-            <div style="width:42px; height:42px; border-radius:10px; background:linear-gradient(135deg,#06b6d4,#0891b2); display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0;">🏆</div>
+        <!-- AI Skills Fest -->
+        <div class="cert-card fade-in" style="transition-delay:0.3s">
+          <div class="cert-top">
+            <div class="cert-icon" style="background:linear-gradient(135deg,rgba(6,182,212,0.15),rgba(8,145,178,0.15)); border:1px solid rgba(6,182,212,0.2)">🏆</div>
             <div>
-              <div style="font-family:var(--font-display); font-weight:700; font-size:1rem;">AI Skills Fest 2026</div>
-              <div style="color:var(--muted); font-size:0.78rem;">Microsoft Learn · AI Skills Fest</div>
+              <div class="cert-name">AI Skills Fest 2026</div>
+              <div class="cert-issuer">Microsoft Learn</div>
             </div>
           </div>
-          <div style="display:flex; align-items:center; gap:0.5rem;">
-            <span style="background:var(--surface2); border:1px solid var(--border); border-radius:4px; padding:0.2rem 0.6rem; font-size:0.7rem; color:var(--accent); font-weight:600;">Juil. 2026</span>
-            <span style="color:var(--muted); font-size:0.78rem;">Compétences en Intelligence Artificielle</span>
+          <div class="cert-meta">
+            <span class="cert-date">Juil. 2026</span>
+            <span class="cert-topic">Compétences en intelligence artificielle</span>
           </div>
-          <a href="ai-skills-fest-2026.png" target="_blank" style="display:inline-flex; align-items:center; gap:0.4rem; font-size:0.78rem; color:var(--accent); text-decoration:none; font-weight:600; margin-top:0.25rem; transition:opacity 0.2s;" onmouseover="this.style.opacity='0.75'" onmouseout="this.style.opacity='1'">
+          <a href="ai-skills-fest-2026.png" target="_blank" class="cert-link">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            Voir le certificat
+            Voir le certificat →
           </a>
         </div>
 
         <!-- Amazon EC2 -->
-        <div class="fade-up" style="background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:1.75rem; display:flex; flex-direction:column; gap:0.75rem; transition: transform 0.3s, box-shadow 0.3s; transition-delay:0.6s;">
-          <div style="display:flex; align-items:center; gap:0.75rem;">
-            <div style="width:42px; height:42px; border-radius:10px; background:linear-gradient(135deg,#ff9900,#e07b00); display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0;">☁️</div>
+        <div class="cert-card fade-in" style="transition-delay:0.4s">
+          <div class="cert-top">
+            <div class="cert-icon" style="background:linear-gradient(135deg,rgba(255,153,0,0.15),rgba(224,123,0,0.15)); border:1px solid rgba(255,153,0,0.2)">☁️</div>
             <div>
-              <div style="font-family:var(--font-display); font-weight:700; font-size:1rem;">Amazon EC2</div>
-              <div style="color:var(--muted); font-size:0.78rem;">AWS Training & Certification</div>
+              <div class="cert-name">Amazon EC2</div>
+              <div class="cert-issuer">AWS Training &amp; Certification</div>
             </div>
           </div>
-          <div style="display:flex; align-items:center; gap:0.5rem;">
-            <span style="background:var(--surface2); border:1px solid var(--border); border-radius:4px; padding:0.2rem 0.6rem; font-size:0.7rem; color:var(--accent); font-weight:600;">Oct. 2026</span>
-            <span style="color:var(--muted); font-size:0.78rem;">Cloud Computing · AWS</span>
+          <div class="cert-meta">
+            <span class="cert-date">Oct. 2026</span>
+            <span class="cert-topic">Cloud computing · AWS</span>
           </div>
         </div>
 
@@ -1396,80 +1136,123 @@
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="section-inner">
-      <div style="text-align:center">
-        <p class="section-tag">Contact</p>
-        <h2 class="section-title">Travaillons <span class="gradient-text">ensemble</span></h2>
-        <p class="section-sub" style="margin:0 auto">
-          Un projet en tête ? Je suis disponible pour des collaborations, du freelance ou des opportunités full-time.
-        </p>
-      </div>
+  <!-- ════════════ CONTACT ════════════ -->
+  <section class="section section-alt" id="contact">
+    <div class="section-wrap">
+      <p class="section-label">Contact</p>
+      <h2 class="section-heading">Travaillons <span class="gradient">ensemble</span></h2>
 
-      <div class="contact-card fade-up">
-        <p style="color:var(--muted); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.1em">Envoyez-moi un message</p>
-        <a href="mailto:feryelguehis86@gmail.com" class="contact-email">feryelguehis86@gmail.com</a>
-        <p style="color:var(--muted); font-size:0.85rem">Je réponds généralement sous 24h.</p>
+      <div class="contact-wrap">
+        <div class="contact-left fade-in">
+          <p>Un projet, un stage ou une collaboration ? Je suis ouverte à toutes les opportunités et réponds généralement sous 24 h.</p>
+          <a href="mailto:feryelguehis86@gmail.com" class="contact-email-link">feryelguehis86@gmail.com</a>
+          <div class="contact-socials">
+            <a href="https://github.com/firyal67" target="_blank" class="social-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/firyal-guehis-53083a371" target="_blank" class="social-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              LinkedIn
+            </a>
+            <a href="CV-Feryel-Guehis.pdf" download class="social-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Télécharger CV
+            </a>
+          </div>
+        </div>
 
-        <div class="contact-links">
-          <a href="https://github.com/firyal67" target="_blank" class="social-link">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
-            GitHub
-          </a>
-          <a href="https://www.linkedin.com/in/firyal-guehis-53083a371?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" class="social-link">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            LinkedIn
-          </a>
-          <span class="social-link" style="cursor:default;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>Manouba, Tunisie</span>
-          </span>
+        <div class="contact-right fade-in" style="transition-delay:0.15s">
+          <div class="contact-info-item">
+            <div class="contact-info-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--indigo)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </div>
+            <div>
+              <div class="contact-info-label">Email</div>
+              <div class="contact-info-val">feryelguehis86@gmail.com</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--indigo)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="contact-info-label">Localisation</div>
+              <div class="contact-info-val">La Manouba, Tunisie</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--indigo)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.18 2 2 0 0 1 3.62 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.09 6.09l.98-.98a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="contact-info-label">Téléphone</div>
+              <div class="contact-info-val">(+216) 92 323 089</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--indigo)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div class="contact-info-label">Disponibilité</div>
+              <div class="contact-info-val">Réponse sous 24 h</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
+  <!-- ════════════ FOOTER ════════════ -->
   <footer>
-    <div class="footer-logo">Feryel Guehis</div>
-    <div>© 2026 Feryel Guehis. Étudiante en Génie Logiciel - FSM Monastir.</div>
-  </footer>
-    <div>
-      <a href="https://github.com/firyal67" target="_blank" style="color:var(--muted); text-decoration:none">@firyal67</a>
-    </div>
+    <span class="footer-brand">Feryel Guehis</span>
+    <span class="footer-copy">© 2026 · Étudiante en Génie Logiciel — FSM Monastir</span>
+    <a href="https://github.com/firyal67" target="_blank" class="footer-gh">@firyal67</a>
   </footer>
 
   <script>
-    // Download CV without opening it
-    function downloadCV() {
-      const a = document.createElement('a');
-      a.href = 'CV-Feryel-Guehis.pdf';
-      a.download = 'CV-Feryel-Guehis.pdf';
-      a.style.display = 'none';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-    }
+    // ── Scroll animations
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
 
-    // Scroll animations
-    const observer = new IntersectionObserver((entries) => {
+    // ── Active nav link highlight
+    const sections = document.querySelectorAll('section[id], div[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const ioNav = new IntersectionObserver((entries) => {
       entries.forEach(e => {
         if (e.isIntersecting) {
-          e.target.classList.add('visible');
+          navLinks.forEach(a => a.classList.remove('active'));
+          const active = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+          if (active) active.classList.add('active');
         }
       });
-    }, { threshold: 0.1 });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('[id]').forEach(s => ioNav.observe(s));
 
-    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
-
-    // Smooth cursor glow effect
-    document.addEventListener('mousemove', (e) => {
-      const x = e.clientX / window.innerWidth * 100;
-      const y = e.clientY / window.innerHeight * 100;
-      document.body.style.setProperty('--mx', x + '%');
-      document.body.style.setProperty('--my', y + '%');
+    // ── Mobile nav toggle
+    const toggle = document.querySelector('.nav-toggle');
+    const navList = document.querySelector('.nav-links');
+    let navOpen = false;
+    toggle.addEventListener('click', () => {
+      navOpen = !navOpen;
+      navList.style.display = navOpen ? 'flex' : '';
+      navList.style.flexDirection = navOpen ? 'column' : '';
+      navList.style.position = navOpen ? 'fixed' : '';
+      navList.style.top = navOpen ? '64px' : '';
+      navList.style.left = navOpen ? '0' : '';
+      navList.style.right = navOpen ? '0' : '';
+      navList.style.background = navOpen ? 'rgba(15,15,19,0.97)' : '';
+      navList.style.padding = navOpen ? '1.5rem 2rem' : '';
+      navList.style.borderBottom = navOpen ? '1px solid rgba(255,255,255,0.07)' : '';
+      navList.style.backdropFilter = navOpen ? 'blur(24px)' : '';
+      navList.style.zIndex = navOpen ? '199' : '';
     });
+    navList.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      navOpen = false; navList.removeAttribute('style');
+    }));
   </script>
 </body>
 </html>
